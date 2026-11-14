@@ -1,5 +1,13 @@
 # Changelog
 
+## Release v1.3.6 (2026-11-14)
+
+### Fix and enhancements
+
+Workers:
+
+* Run each worker under an init as PID 1, which reaps the processes its tasks orphan
+
 ## Release v1.3.5 (2026-10-25)
 
 ### Features
