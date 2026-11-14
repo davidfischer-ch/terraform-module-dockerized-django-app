@@ -21,6 +21,9 @@ resource "docker_container" "workers" {
     "--statedb", "${local.container_workers_directory}/worker-${each.key}.db"
   ], each.value.extra_options)
 
+  # An init as PID 1 reaps the grandchildren a task orphans, which celery never does.
+  init = true
+
   must_run = var.enabled
   start    = var.enabled
   restart  = "always"

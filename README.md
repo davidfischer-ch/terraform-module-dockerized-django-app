@@ -4,6 +4,7 @@ Manage a standardized Django application's Web and Celery components.
 
 * Runs in bridge networking mode
 * Creates a web container (Uvicorn ASGI), a Celery beat scheduler, and Celery workers (via `for_each`)
+* Runs each worker under an init as PID 1, which reaps the processes its tasks leave behind
 * Parameters passed as environment variables stored in a `.env` file
 * Generates a random `SECRET_KEY` automatically
 * Supports email backends, and debug toolbar
