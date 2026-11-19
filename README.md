@@ -80,7 +80,7 @@ module "app" {
       log_level = "info"
     }
     # A worker whose tasks drive hardware takes what it needs alone, rather than the stack taking
-    # it on every container. Bluetooth over BlueZ wants the system bus and NET_ADMIN; the directory
+    # it on every container. Bluetooth over BlueZ needs the system bus and NET_ADMIN; the directory
     # is mounted rather than the socket, because BlueZ re-creates the socket and a bind to the file
     # itself survives that as a stale inode.
     domotic = {
@@ -222,3 +222,48 @@ A map of workers, each with:
 * [kreuzwerker/docker](https://github.com/kreuzwerker/terraform-provider-docker) >= 4.7.0
 * [hashicorp/local](https://github.com/hashicorp/terraform-provider-local) >= 2.4.1
 * [hashicorp/random](https://github.com/hashicorp/terraform-provider-random) >= 3.6.0
+
+
+## Tests
+
+```bash
+terraform init -backend=false
+terraform test
+```
+
+The tests plan the module with mocked providers (Terraform >= 1.17, the module's own floor). They
+assert what the module renders: the settings file, the containers' arguments, the directories'
+triggers. They do not run Docker, the `chown` provisioners, nor the application reading its
+settings. They run on every push, in the GitHub workflow (with the newest providers and with their
+minimums) and in the GitLab pipeline.
+
+`tests/e2e/run.sh` builds the Django project of `tests/e2e/image`, applies the module against a real
+Docker daemon, checks the owner and mode of `settings.env`, invokes both actions and checks what
+they wrote, then destroys everything. The GitHub workflow and the GitLab pipeline run it on Python
+3.13; locally, as root, `E2E_IMAGE` naming the Python image the project is built on:
+
+```bash
+E2E_IMAGE=python:3.13.9-slim sh tests/e2e/run.sh
+```
+
+The Docker daemon must see the data directory at the same path, `settings.env` included: set
+`E2E_DATA_DIRECTORY` to a directory on a filesystem both share when Terraform runs in a container
+of its own.
+
+
+## Actions
+
+On-demand operations on the application. Each runs `manage.py` in the web container, as the
+containers' user, only when invoked, never during an ordinary `apply`, and leaves nothing in the
+state:
+
+```bash
+terraform apply -invoke='module.app.action.docker_exec.<action>'
+```
+
+Replace `module.app` with the module's address.
+
+| Action          | What it does                                              | When                     |
+|-----------------|-----------------------------------------------------------|--------------------------|
+| `migrate`       | `manage.py migrate`: the pending migrations applied       | After deploying an image |
+| `collectstatic` | `manage.py collectstatic`: into `{data_directory}/static` | After deploying an image |
