@@ -52,6 +52,17 @@ locals {
     STATIC_ROOT          = local.container_static_directory
   }
 
+  # Docker takes the wildcard as ALL and every other capability with its CAP_ prefix.
+  cap_add  = [for cap in var.cap_add : cap == "ALL" ? cap : "CAP_${cap}"]
+  cap_drop = [for cap in var.cap_drop : cap == "ALL" ? cap : "CAP_${cap}"]
+
+  # Each worker's own capabilities, on top of the module's.
+  workers_cap_add = {
+    for key, worker in var.workers : key => setunion(
+      local.cap_add, [for cap in worker.cap_add : cap == "ALL" ? cap : "CAP_${cap}"]
+    )
+  }
+
   linux_capabilities = [
     "ALL",
     "AUDIT_CONTROL",
