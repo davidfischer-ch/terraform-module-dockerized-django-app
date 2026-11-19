@@ -34,10 +34,20 @@ resource "docker_container" "beat" {
           "2>/dev/null || echo 0) )) -lt ${healthcheck.value.max_age}",
         ]),
       ]
-      interval     = "1m"
-      timeout      = "10s"
-      retries      = 3
-      start_period = "${healthcheck.value.max_age}s"
+      # Durations in Go's format, equal to what Docker stores: a plan shows them unchanged.
+      interval = "1m0s"
+      timeout  = "10s"
+      retries  = 3
+      start_period = (
+        healthcheck.value.max_age >= 3600
+        ? format(
+          "%dh%dm%ds",
+          floor(healthcheck.value.max_age / 3600),
+          floor(healthcheck.value.max_age % 3600 / 60),
+          healthcheck.value.max_age % 60,
+        )
+        : format("%dm%ds", floor(healthcheck.value.max_age / 60), healthcheck.value.max_age % 60)
+      )
     }
   }
 
