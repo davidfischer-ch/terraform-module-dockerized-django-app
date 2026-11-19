@@ -116,5 +116,5 @@ resource "docker_container" "beat" {
     }
   }
 
-  depends_on = [terraform_data.data_directories]
+  depends_on = [terraform_data.data_directories, terraform_data.settings_owner]
 }

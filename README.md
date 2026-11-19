@@ -6,7 +6,8 @@ Manage a standardized Django application's Web and Celery components.
 * Creates a web container (Uvicorn ASGI), a Celery beat scheduler, and Celery workers
   (via `for_each`)
 * Runs each worker under an init as PID 1, which reaps the processes its tasks leave behind
-* Parameters passed as environment variables stored in a `.env` file
+* Parameters passed as environment variables stored in a `.env` file, readable by the containers'
+  user alone
 * Generates a random `SECRET_KEY` automatically
 * Supports email backends, and debug toolbar
 
@@ -113,7 +114,7 @@ All persistent data lives under `data_directory`:
 
 ```
 data_directory/
-├── config/     # Generated settings.env
+├── config/     # Generated settings.env, mode 0600, owned by app_uid:app_gid
 ├── media/      # User-uploaded media files
 ├── protected/  # Protected files (served via X-Accel-Redirect)
 ├── static/     # Collected static files
