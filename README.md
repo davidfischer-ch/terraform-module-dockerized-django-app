@@ -180,6 +180,9 @@ data_directory/
 
 * `concurrency`: the number of Uvicorn workers, 1 by default.
 * `log_level`: one of `critical`, `error`, `warning`, `info` (the default), `debug`, `trace`.
+* `forwarded_allow_ips`: the addresses or networks whose `X-Forwarded-For` and `X-Forwarded-Proto`
+  Uvicorn trusts, by default the subnets of `network_id`, where the reverse proxy reaches the web
+  container.
 
 ### Beat
 

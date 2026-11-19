@@ -18,6 +18,7 @@ resource "docker_container" "web" {
     "--port", var.port,
     "--interface", "asgi3",
     "--proxy-headers",
+    "--forwarded-allow-ips", join(",", local.forwarded_allow_ips),
     "--log-level", lower(var.web.log_level),
     "--workers", var.web.concurrency
   ]

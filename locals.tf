@@ -13,6 +13,12 @@ locals {
 
   settings = merge(var.settings, local.forced_settings)
 
+  forwarded_allow_ips = (
+    var.web.forwarded_allow_ips != null
+    ? var.web.forwarded_allow_ips
+    : [for config in data.docker_network.app.ipam_config : config.subnet if config.subnet != ""]
+  )
+
   forced_settings = {
     ADMIN_EMAIL          = var.admin_email,
     ADMIN_NAME           = var.admin_name,

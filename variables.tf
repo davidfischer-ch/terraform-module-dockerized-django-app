@@ -368,6 +368,10 @@ variable "web" {
   type = object({
     concurrency = optional(number, 1)
     log_level   = optional(string, "info")
+
+    # Peers whose X-Forwarded-For and X-Forwarded-Proto Uvicorn trusts, addresses or networks:
+    # by default the subnets of `network_id`, where the reverse proxy reaches the container.
+    forwarded_allow_ips = optional(list(string))
   })
   description = "Web engine settings."
 
