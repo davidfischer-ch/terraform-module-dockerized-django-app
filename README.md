@@ -3,15 +3,19 @@
 Manage a standardized Django application's Web and Celery components.
 
 * Runs in bridge networking mode
-* Creates a web container (Uvicorn ASGI), a Celery beat scheduler, and Celery workers (via `for_each`)
+* Creates a web container (Uvicorn ASGI), a Celery beat scheduler, and Celery workers
+  (via `for_each`)
 * Runs each worker under an init as PID 1, which reaps the processes its tasks leave behind
 * Parameters passed as environment variables stored in a `.env` file
 * Generates a random `SECRET_KEY` automatically
 * Supports email backends, and debug toolbar
 
+
 ## Usage
 
-See [django-stack examples](https://github.com/davidfischer-ch/terraform-module-dockerized-django-stack/tree/main/examples) for a complete working configuration.
+See
+[django-stack examples](https://github.com/davidfischer-ch/terraform-module-dockerized-django-stack/tree/main/examples)
+for a complete working configuration.
 
 ```hcl
 module "app" {
@@ -102,6 +106,7 @@ module "app" {
 }
 ```
 
+
 ## Data layout
 
 All persistent data lives under `data_directory`:
@@ -114,6 +119,7 @@ data_directory/
 ├── static/     # Collected static files
 └── workers/    # Celery beat and worker state databases
 ```
+
 
 ## Variables
 
@@ -194,6 +200,7 @@ A map of workers, each with:
 * `cap_add`, `security_opt` and `extra_volumes`: granted to that worker alone, on top of the
   stack-wide `cap_add` and `extra_volumes`. `security_opt` is `docker run --security-opt` verbatim.
 
+
 ## Outputs
 
 | Name | Description |
@@ -203,6 +210,7 @@ A map of workers, each with:
 | `static_directory` | Host path to static directory. |
 | `host` | Web container hostname. |
 | `port` | Web port. |
+
 
 ## Requirements
 
