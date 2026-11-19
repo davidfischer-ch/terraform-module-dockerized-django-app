@@ -1,5 +1,51 @@
 # Changelog
 
+
+## Release v1.3.7 (2026-11-19)
+
+Diff: https://github.com/davidfischer-ch/terraform-module-dockerized-django-app/compare/1.3.6...1.3.7
+
+### Features
+
+Actions:
+
+* Add `migrate` and `collectstatic` actions, running `manage.py` in the web container as the containers' user
+
+Web:
+
+* Add the `web.forwarded_allow_ips` input, the peers whose `X-Forwarded-For` and `X-Forwarded-Proto` Uvicorn trusts
+    * By default the subnets of `network_id`, read at plan time through a `docker_network` data source: Django sees the client's address and scheme
+
+CI:
+
+* Add CI: formatting, validation and the tests, in the GitHub workflow (with the newest providers and their minimums) and in the GitLab pipeline
+* Add an end-to-end test of the module and its actions against a real Docker daemon, on a Django project built on Python 3.13
+
+### Fix and enhancements
+
+Settings:
+
+* Make `settings.env` readable by the containers' user alone (`0600`), its values escaped
+
+Containers:
+
+* Pass `ALL` in `cap_add` and `cap_drop`, and in each worker's `cap_add`, to Docker as its wildcard instead of `CAP_ALL`
+* Hand the data directories over again, recursively, when `app_uid` or `app_gid` changes, whatever their paths hold
+    * The first apply after the upgrade runs `chown -R` over media, protected, static and workers
+* Stop every plan from updating beat's healthcheck in place
+* The web, beat and worker containers are replaced once on upgrade
+
+Requirements:
+
+* Require Terraform 1.17
+* Require the Docker provider 4.7.0
+
+Docs:
+
+* Document `ALL` in `cap_add` and `cap_drop`
+* Point the README at this release
+
+
 ## Release v1.3.6 (2026-11-14)
 
 ### Fix and enhancements

@@ -20,7 +20,7 @@ for a complete working configuration.
 
 ```hcl
 module "app" {
-  source = "git::https://github.com/davidfischer-ch/terraform-module-dockerized-django-app.git?ref=1.2.0"
+  source = "git::https://github.com/davidfischer-ch/terraform-module-dockerized-django-app.git?ref=1.3.7"
 
   identifier     = "my-app"
   image_id       = docker_image.app.image_id
