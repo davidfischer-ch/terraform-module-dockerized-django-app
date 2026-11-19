@@ -11,6 +11,16 @@ locals {
   host_static_directory    = "${var.data_directory}/static"
   host_workers_directory   = "${var.data_directory}/workers"
 
+  # The data directories as single-quoted shell words, whatever characters they hold.
+  host_data_directories_quoted = join(" ", [
+    for directory in [
+      local.host_media_directory,
+      local.host_protected_directory,
+      local.host_static_directory,
+      local.host_workers_directory,
+    ] : "'${replace(directory, "'", "'\\''")}'"
+  ])
+
   settings = merge(var.settings, local.forced_settings)
 
   forwarded_allow_ips = (
