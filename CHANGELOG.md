@@ -1,6 +1,25 @@
 # Changelog
 
 
+## Release v1.3.8 (2026-12-30)
+
+Diff: https://github.com/davidfischer-ch/terraform-module-dockerized-django-app/compare/1.3.7...1.3.8
+
+### Features
+
+Workers:
+
+* Add the opt-in `cpus` and `memory` of each worker, hard limits of its container, `memory` in MB
+  with no swap beyond it
+
+### Fix and enhancements
+
+CI:
+
+* Test the module with the newest providers and with the minimums of `versions.tf`, both read from
+  it at run time
+
+
 ## Release v1.3.7 (2026-11-19)
 
 Diff: https://github.com/davidfischer-ch/terraform-module-dockerized-django-app/compare/1.3.6...1.3.7
