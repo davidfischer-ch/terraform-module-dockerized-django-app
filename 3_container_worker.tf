@@ -32,6 +32,10 @@ resource "docker_container" "workers" {
   privileged    = var.privileged
   security_opts = each.value.security_opt
 
+  cpus        = each.value.cpus == null ? null : tostring(each.value.cpus)
+  memory      = each.value.memory
+  memory_swap = each.value.memory
+
   dynamic "capabilities" {
     for_each = length(local.workers_cap_add[each.key]) + length(local.cap_drop) > 0 ? [1] : []
     content {

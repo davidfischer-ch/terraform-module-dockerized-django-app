@@ -438,6 +438,11 @@ variable "workers" {
     # carries no D-Bus rule at all, which denies every message.
     security_opt = optional(list(string), [])
 
+    # Hard limits of this worker's container: memory in MB, with no swap beyond it, and the number
+    # of CPUs it may use (`docker run --cpus`). Null for none.
+    cpus   = optional(number)
+    memory = optional(number)
+
     extra_volumes = optional(map(object({
       container_path = optional(string)
       from_container = optional(string)
@@ -463,5 +468,14 @@ variable "workers" {
       for w in var.workers : length(setsubtract(w.cap_add, local.linux_capabilities)) == 0
     ])
     error_message = "Each entry in a worker's `cap_add` must be a valid Linux capability name."
+  }
+
+  validation {
+    condition = alltrue([
+      for w in var.workers : (w.cpus == null || try(w.cpus >= 0.01, false)) && (
+        w.memory == null || try(w.memory >= 6 && floor(w.memory) == w.memory, false)
+      )
+    ])
+    error_message = "A worker's `cpus` must be from 0.01, its `memory` a whole number of MB from 6."
   }
 }

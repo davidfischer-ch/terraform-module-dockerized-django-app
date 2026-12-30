@@ -203,6 +203,10 @@ A map of workers, each with:
 * `extra_options`: passed to `celery worker` as they are.
 * `cap_add`, `security_opt` and `extra_volumes`: granted to that worker alone, on top of the
   stack-wide `cap_add` and `extra_volumes`. `security_opt` is `docker run --security-opt` verbatim.
+* `cpus` and `memory`: hard limits of that worker's container, null for none. `cpus` is
+  `docker run --cpus`, from 0.01, and `memory` is in MB, with no swap beyond it. At the memory
+  limit the kernel kills the container's largest process: the task it runs fails, and a killed
+  celery master restarts the container.
 
 
 ## Outputs
