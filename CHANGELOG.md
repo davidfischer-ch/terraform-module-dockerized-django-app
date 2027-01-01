@@ -1,6 +1,23 @@
 # Changelog
 
 
+## Release v1.3.9 (2027-01-01)
+
+Diff: https://github.com/davidfischer-ch/terraform-module-dockerized-django-app/compare/1.3.8...1.3.9
+
+### Fix and enhancements
+
+Containers:
+
+* Keep a disabled container stopped when Docker restarts: its restart policy is `always` when
+  `enabled`, `no` otherwise
+
+Docs:
+
+* Describe `enabled` as running the container or keeping it stopped
+* Point the README and the examples at this release
+
+
 ## Release v1.3.8 (2026-12-30)
 
 Diff: https://github.com/davidfischer-ch/terraform-module-dockerized-django-app/compare/1.3.7...1.3.8
