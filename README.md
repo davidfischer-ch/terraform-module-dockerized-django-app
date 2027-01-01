@@ -127,7 +127,7 @@ data_directory/
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `identifier` | `string` | — | Unique name for resources (must match `^[a-z]+(-[a-z0-9]+)*$`). |
-| `enabled` | `bool` | `true` | Start or stop the containers. |
+| `enabled` | `bool` | `true` | Run the containers, restarted by Docker, or keep them stopped. |
 | `image_id` | `string` | — | Django application Docker image's ID (custom image). |
 | `app_uid` | `number` | `1001` | UID of the user running the containers and owning the data directories. |
 | `app_gid` | `number` | `1001` | GID of the user running the containers and owning the data directories. |

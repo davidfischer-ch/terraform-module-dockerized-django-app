@@ -10,7 +10,7 @@ variable "identifier" {
 
 variable "enabled" {
   type        = bool
-  description = "Toggle the containers (started or stopped)."
+  description = "Run the containers, restarted by Docker, or keep them stopped."
   default     = true
 }
 

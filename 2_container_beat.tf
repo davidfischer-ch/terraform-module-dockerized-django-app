@@ -19,7 +19,7 @@ resource "docker_container" "beat" {
 
   must_run = var.enabled
   start    = var.enabled
-  restart  = "always"
+  restart  = var.enabled ? "always" : "no"
   # wait   = true
 
   # Beat sending, the broker carrying and a worker running: the heartbeat file is fresh.

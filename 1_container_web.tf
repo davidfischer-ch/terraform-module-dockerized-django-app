@@ -25,7 +25,7 @@ resource "docker_container" "web" {
 
   must_run = var.enabled
   start    = var.enabled
-  restart  = "always"
+  restart  = var.enabled ? "always" : "no"
   # wait   = true
 
   privileged = var.privileged
